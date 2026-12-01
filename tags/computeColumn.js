@@ -1,4 +1,4 @@
-const assert = require("assert");
+const assert = require("../src/util/assert.js");
 module.exports = function (liquid) {
   liquid.registerTag("computeColumn", {
     parse: function (tagToken, remainTokens) {

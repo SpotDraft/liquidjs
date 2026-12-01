@@ -79,4 +79,20 @@ describe("tags/computeColumn", function () {
       someOtherVariable: 10,
     });
   });
+
+  it("should reject on invalid computeColumn syntax", async function () {
+    const liquid = Liquid();
+    const src = `{% computeColumn dynamicTable %}{% endcomputeColumn %}`;
+    await expect(liquid.parseAndRender(src, { dynamicTable: [] })).to.be.rejectedWith(
+      /Syntax Error in 'computeColumn'/
+    );
+  });
+
+  it("should reject when target table is not an array", async function () {
+    const liquid = Liquid();
+    const src = `{% computeColumn dynamicTable col3 %}{% assign $$answer = 1 %}{% endcomputeColumn %}`;
+    await expect(liquid.parseAndRender(src, { dynamicTable: "not-an-array" })).to.be.rejectedWith(
+      /dynamicTable is not an array/
+    );
+  });
 });
