@@ -1,4 +1,3 @@
-const resolve = require('resolve-url')
 const splitPathRe = /^(\/?|)([\s\S]*?)((?:\.{1,2}|[^/]+?|)(\.[^./]*|))(?:[/]*)$/
 const urlRe = /^(?:\w+:)?\/\/([^\s.]+\.\S{2}|localhost[:?\d]*)\S*$/
 
@@ -19,5 +18,9 @@ exports.resolve = function (root, path) {
   if (root && root.charAt(root.length - 1) !== '/') {
     root += '/'
   }
-  return resolve(root, path)
+  var base = typeof document !== 'undefined' && document.baseURI
+    ? document.baseURI
+    : undefined
+  var resolvedRoot = root ? new URL(root, base).href : base
+  return new URL(path, resolvedRoot).href
 }
